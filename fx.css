@@ -36,12 +36,6 @@
 .fx a.row::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--mint); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .fx a.row:hover::after { transform: scaleX(1); }
 
-/* Custom cursor (mouse only) */
-.fx-dot, .fx-ring { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; border-radius: 50%; }
-.fx-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--mint); }
-.fx-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid rgba(132, 151, 255, .7); transition: width .25s, height .25s, margin .25s, background-color .25s, border-color .25s; }
-.fx-ring.is-link { width: 62px; height: 62px; margin: -31px 0 0 -31px; background: rgba(94, 240, 192, .12); border-color: var(--mint); }
-
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

@@ -145,17 +145,4 @@
     b.addEventListener('pointerleave', function () { mx(0); my(0); });
   });
 
-  /* Cursor: a dot and a trailing ring that grows over anything clickable */
-  var dot = document.createElement('div'), ring = document.createElement('div');
-  dot.className = 'fx-dot'; ring.className = 'fx-ring';
-  document.body.appendChild(ring); document.body.appendChild(dot);
-  root.classList.add('fx-cursor');
-  var dx = gsap.quickTo(dot, 'x', { duration: 0.08 }), dy = gsap.quickTo(dot, 'y', { duration: 0.08 });
-  var rx2 = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' }), ry2 = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
-  window.addEventListener('pointermove', function (e) { dx(e.clientX); dy(e.clientY); rx2(e.clientX); ry2(e.clientY); });
-  document.addEventListener('pointerover', function (e) {
-    ring.classList.toggle('is-link', !!e.target.closest('a, button, input, textarea, select, label'));
-  });
-  document.addEventListener('pointerleave', function () { gsap.to([dot, ring], { autoAlpha: 0, duration: 0.2 }); });
-  document.addEventListener('pointerenter', function () { gsap.to([dot, ring], { autoAlpha: 1, duration: 0.2 }); });
 })();
